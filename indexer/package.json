@@ -1,32 +1,23 @@
 {
   "name": "fuel-greeter-indexer",
   "version": "0.1.0",
+  "type": "module",
   "scripts": {
-    "clean": "tsc --clean",
-    "build": "tsc --build",
-    "watch": "tsc --watch",
-    "mocha": "ts-mocha test/**/*.ts",
     "codegen": "envio codegen",
     "dev": "envio dev",
-    "test": "pnpm mocha",
-    "start": "ts-node generated/src/Index.bs.js"
+    "start": "envio start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run --test-timeout=20000"
   },
   "devDependencies": {
-    "@types/chai": "^4.3.11",
-    "@types/mocha": "10.0.6",
-    "@types/node": "20.8.8",
-    "mocha": "10.2.0",
-    "ts-mocha": "^10.0.0",
-    "ts-node": "10.9.1",
-    "typescript": "5.2.2"
+    "@types/node": "24.12.2",
+    "typescript": "6.0.3",
+    "vitest": "4.1.12"
   },
   "dependencies": {
-    "chai": "4.3.10",
-    "envio": "1.1.1-fuel",
-    "ethers": "6.8.0",
-    "nanoid": "3.3.7"
+    "envio": "3.20.0"
   },
-  "optionalDependencies": {
-    "generated": "./generated"
+  "engines": {
+    "node": ">=22.15.0"
   }
 }
