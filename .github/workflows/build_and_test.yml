@@ -16,16 +16,17 @@ jobs:
 
       - uses: pnpm/action-setup@v3
         with:
-          version: 9.0.5
+          version: 10
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 18.15.0
+          node-version: 24
 
       - name: Test indexer
         working-directory: indexer
         run: |
-          pnpm install
+          pnpm install --frozen-lockfile
           pnpm codegen
+          pnpm typecheck
           pnpm test
